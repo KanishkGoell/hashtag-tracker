@@ -70,9 +70,20 @@ export async function fetchHashtagMedia(
   };
 
   while (allMedia.length < MAX_MEDIA_PER_SYNC) {
-    const response = await axios.get<MetaPaginatedResponse>(currentUrl, {
-      params,
-    });
+    let response;
+    try {
+      response = await axios.get<MetaPaginatedResponse>(currentUrl, {
+        params,
+      });
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.data?.error) {
+        const metaError = err.response.data.error;
+        throw new Error(
+          `Meta API error (${endpoint}): ${metaError.message} (code ${metaError.code})`
+        );
+      }
+      throw err;
+    }
 
     const items = response.data.data || [];
     allMedia = allMedia.concat(items);

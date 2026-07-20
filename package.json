@@ -7,11 +7,13 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "ts-node-dev --respawn src/index.ts",
-    "migrate": "knex migrate:latest --knexfile src/db/knexfile.ts",
-    "migrate:make": "knex migrate:make --knexfile src/db/knexfile.ts",
-    "migrate:rollback": "knex migrate:rollback --knexfile src/db/knexfile.ts"
+    "migrate": "ts-node --transpile-only ./node_modules/knex/bin/cli.js migrate:latest --knexfile src/db/knexfile.ts",
+    "migrate:make": "ts-node --transpile-only ./node_modules/knex/bin/cli.js migrate:make --knexfile src/db/knexfile.ts",
+    "migrate:rollback": "ts-node --transpile-only ./node_modules/knex/bin/cli.js migrate:rollback --knexfile src/db/knexfile.ts",
+    "seed": "ts-node --transpile-only src/scripts/seed-demo.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1090.0",
     "axios": "^1.7.2",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",

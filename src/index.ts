@@ -14,6 +14,10 @@ app.use(express.json());
 // Routes
 app.use("/hashtags", hashtagsRouter);
 
+app.get("/", (_req, res) => {
+  res.redirect("/hashtags");
+});
+
 // Health check
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
